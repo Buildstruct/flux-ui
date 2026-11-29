@@ -80,7 +80,7 @@ function FluxUI.Derma.TextEntry(parent, onEnter)
         FluxUI.Shapes.Shade(0, 0, w, h, ButtonHovered and 240 or 165)
 
         surface.SetFont(self.Font)
-        local CharacterSize, CharacterHeight = FluxUI.Text.Scale()
+        local CharacterSize, CharacterHeight = surface.GetTextSize("  ")
         local SelectedStart, SelectedEnd = self:GetSelectedTextRange()
         local TotalSelected = math.abs(SelectedEnd - SelectedStart)
 
@@ -98,7 +98,8 @@ function FluxUI.Derma.TextEntry(parent, onEnter)
         end
 
         -- Animate the caret
-        local CaretTruePos = CaretX * CharacterSize
+        local CaretTruePos = 0
+        for i = 1, #CurrentValue do CaretTruePos = CaretTruePos + surface.GetTextSize(CurrentValue[i]) end
         local Delta = CaretTruePos - self.CaretPos
         self.CaretPos = self.CaretPos + Delta * RealFrameTime() * 25
 
