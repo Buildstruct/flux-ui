@@ -9,7 +9,7 @@ Blur.NoiseSize = 175
 
 local BlurEnabledConvar = CreateClientConVar("fluxui_blurenabled", "1", true, false, "Enable/Disable global blurring for all FluxUI elements", 0, 1)
 local NoiseEnabledConvar = CreateClientConVar("fluxui_blurnoise", "1", true, false, "Enable/Disable a subtle noise effect under blurred elements", 0, 1)
-local ExperimentalEnabledConvar = CreateClientConVar("fluxui_blurexperimental", "0", true, false, "Enable/Disable the experimental blur method which is much more performant", 0, 1)
+local ExperimentalEnabledConvar = CreateClientConVar("fluxui_blurnew", "1", true, false, "Enable/Disable the experimental blur method which is much more performant", 0, 1)
 
 Blur.Enabled = BlurEnabledConvar:GetBool()
 Blur.NoiseEnabled = NoiseEnabledConvar:GetBool()

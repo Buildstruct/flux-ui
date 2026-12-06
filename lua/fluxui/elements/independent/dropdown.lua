@@ -1,12 +1,13 @@
 local SubmenuMousePadding = 6
 function FluxUI.Elements.DropdownPanel(button, callback, belowButton)
     local Dropdown = vgui.Create("DPanel")
-    Dropdown.DistanceToClose = 175
+    Dropdown.DistanceToClose = 25
     Dropdown.Paint = nil
     Dropdown.Flux = "Dropdown"
     Dropdown.TargetWidth = 15
     Dropdown.OpenX = gui.MouseX()
     Dropdown.OpenY = gui.MouseY()
+    Dropdown.MouseDownOnSpawn = input.IsMouseDown(MOUSE_FIRST) or input.IsMouseDown(MOUSE_RIGHT)
     local ExpectButton = button ~= nil
     function Dropdown:Think()
         if not IsValid(Dropdown.Container) or (button and not IsValid(button)) then Dropdown:Remove() return end
@@ -18,12 +19,13 @@ function FluxUI.Elements.DropdownPanel(button, callback, belowButton)
         if ExpectButton and (not IsValid(button) or not button:IsVisible()) then self:Remove() return end
 
         -- Move too far away
+        if self.FluxSubmenuKeepAlive and IsValid(self.FluxSubmenuKeepAlive) and self.FluxSubmenuKeepAlive.Opened then return end
         local StartX, StartY = self:LocalToScreen(0, 0)
         local EndX, EndY = self:LocalToScreen(self:GetWide(), self:GetTall())
         local MouseX, MouseY = gui.MouseX(), gui.MouseY()
         local MouseOutOfBounds = (MouseX < StartX or MouseX > EndX or MouseY < StartY or MouseY > EndY)
-        if self.FluxSubmenuKeepAlive and IsValid(self.FluxSubmenuKeepAlive) and self.FluxSubmenuKeepAlive.Opened then return end
-        if (input.IsMouseDown(MOUSE_FIRST) or input.IsMouseDown(MOUSE_RIGHT)) and MouseOutOfBounds then
+        self.ReadyToDismiss = self.ReadyToDismiss or (Dropdown.MouseDownOnSpawn and not (input.IsMouseDown(MOUSE_FIRST) or input.IsMouseDown(MOUSE_RIGHT)))
+        if (input.IsMouseDown(MOUSE_FIRST) or input.IsMouseDown(MOUSE_RIGHT)) and MouseOutOfBounds and self.ReadyToDismiss then
             self:Remove()
         end
     end

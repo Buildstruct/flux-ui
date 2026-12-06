@@ -50,6 +50,11 @@ timer.Create("FluxUI:MemoryManager", Memory.ClearInterval, 0, function()
     for i = 1, #Memory.Keys do Memory.Cache[Memory.Keys[i]].Key = i end
 end)
 
+function Memory.Flush() -- This shouldnt be used all that much but just in case
+    table.Empty(Memory.Cache)
+    table.Empty(Memory.Keys)
+end
+
 function Memory.Push(index, ...)
     local ST = SysTime()
     if not Memory.Cache[index] then
