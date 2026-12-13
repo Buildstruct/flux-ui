@@ -64,21 +64,24 @@ end
 
 function Fonts.FindByName(name, fontType, exact, lookupid)
     local found
+    local candidates = {}
     local fonts, _ = file.Find("resource/fonts/*.ttf", "GAME")
     for k, v in pairs(fonts) do
         local fontName = Fonts.ReadFont("resource/fonts/" .. v, nil, lookupid)
         if (exact and fontName == name) or (not exact and string.lower(fontName) == string.lower(name)) then
+            local result = {name = fontName, fileName = v, path = "resource/fonts/" .. v}
+            table.insert(candidates, result)
             if fontType and not string.find(string.lower(v), string.lower(fontType)) then continue end
-            found = {name = fontName, fileName = v, path = "resource/fonts/" .. v}
+            found = result
             break
         end
     end
-    return found
+    return found and found or candidates[1] and candidates[1] or nil
 end
 
 function Fonts.GetPlatformFriendlyFont(byName, byFile, fontType, exact)
     if byName then
-    local found = Fonts.FindByName(byName, fontType, exact, exact and 4)
+    local found = Fonts.FindByName(byName, fontType or "regular", exact, exact and 4)
         return found and (jit.os == "Linux" and found.fileName or found.name)
     elseif byFile then
         if jit.os == "Linux" then return byFile end
