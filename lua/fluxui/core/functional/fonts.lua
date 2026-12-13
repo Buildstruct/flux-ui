@@ -68,6 +68,7 @@ function Fonts.FindByName(name, fontType, exact, lookupid)
     local fonts, _ = file.Find("resource/fonts/*.ttf", "GAME")
     for k, v in pairs(fonts) do
         local fontName = Fonts.ReadFont("resource/fonts/" .. v, nil, lookupid)
+        if not fontName or not name then continue end
         if (exact and fontName == name) or (not exact and string.lower(fontName) == string.lower(name)) then
             local result = {name = fontName, fileName = v, path = "resource/fonts/" .. v}
             table.insert(candidates, result)
