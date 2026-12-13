@@ -78,10 +78,10 @@ end
 
 function Fonts.GetPlatformFriendlyFont(byName, byFile, fontType, exact)
     if byName then
-        local found = Fonts.FindByName(byName, fontType, exact, 4)
+    local found = Fonts.FindByName(byName, fontType, exact, exact and 4)
         return found and (jit.os == "Linux" and found.fileName or found.name)
     elseif byFile then
         if jit.os == "Linux" then return byFile end
-        return Fonts.ReadFont("resource/fonts/" .. byFile, 4)
+        return Fonts.ReadFont("resource/fonts/" .. byFile, exact and 4)
     end
 end
